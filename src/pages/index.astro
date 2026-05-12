@@ -1,0 +1,641 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MobileMenu from "../components/MobileMenu.tsx";
+---
+
+<Layout>
+  <!-- ========== NAVIGATION ========== -->
+  <nav
+    id="navbar"
+    class="fixed top-0 right-0 left-0 z-50 border-b border-transparent transition-all duration-300"
+  >
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2.5" aria-label="Hive Bridge home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 50 50" aria-hidden="true">
+          <g transform="matrix(0.22 0 0 0.22 25 25)">
+            <g transform="matrix(1 0 0 1 9.98 0)">
+              <path fill="#E31337" transform="translate(-120, -95)" d="M 157.27 107.26 C 157.59550718851202 107.28803453556017 157.8867940105528 107.47331027241086 158.05017441300336 107.75623731080088 C 158.21355481545393 108.0391643491909 158.22842414272077 108.38406145626317 158.09 108.68 L 111.34 189.53 C 111.16262187747556 189.81410152059811 110.85479421739262 189.9905393257676 110.52000000000001 190 L 81.94 190 C 81.60177905846827 190.00064518341455 81.2892867422873 189.8195387262217 81.1217047125343 189.52575294566708 C 80.95412268278129 189.23196716511242 80.95729050451172 188.87080105178703 81.13 188.58 L 127.88 107.73000000000002 C 128.04718686772347 107.44041661601455 128.35562313181325 107.26144742574024 128.69 107.26000000000002 Z M 129.48 84.09 C 129.14520578260738 84.08053932576762 128.83737812252446 83.90410152059812 128.66 83.62 L 81.13 1.42 C 80.9572905045117 1.129198948212992 80.95412268278127 0.7680328348875951 81.12170471253428 0.4742470543329369 C 81.28928674228729 0.1804612737782787 81.60177905846827 -0.0006451834145517754 81.94 0 L 110.52 0 C 110.85479421739261 0.009460674232391096 111.16262187747554 0.1858984794018836 111.33999999999999 0.46999999999999975 L 158.87 82.67 C 159.04270949548828 82.96080105178702 159.04587731721873 83.32196716511241 158.87829528746573 83.61575294566707 C 158.7107132577127 83.90953872622173 158.39822094153175 84.09064518341455 158.06 84.09 Z" stroke-linecap="round"/>
+            </g>
+            <g>
+              <path fill="#E31337" transform="translate(-110, -95)" d="M 135.13 1.42 C 134.95066767946898 1.1198413280657535 134.95275574583977 0.7449493368468116 135.1354204725965 0.4468069092668695 C 135.31808519935322 0.14866448168692736 135.65113723566728 -0.023453809637205003 136 0 L 164.62 0 C 164.95493536363585 -0.0006228108660463062 165.26433333858506 0.17890440916621442 165.43 0.4700000000000004 L 219.92000000000002 94.53 C 220.0900051921206 94.82027341417273 220.0900051921206 95.17972658582727 219.92000000000002 95.47 L 165.43 189.53 C 165.26433333858506 189.82109559083378 164.95493536363585 190.00062281086605 164.62 190 L 136 190 C 135.6599937714216 190.00428165843292 135.3441820026906 189.82460721332617 135.17414011865083 189.53014443852558 C 135.00409823461106 189.23568166372502 135.00633907417142 188.87234303636552 135.18 188.58 L 189.34 95 Z M 111.86999999999999 94.52 C 112.04863279495407 94.8294010767585 112.04863279495407 95.21059892324149 111.86999999999999 95.52 L 57.13 189.53 C 56.943565207359455 189.8021638588064 56.63489558643201 189.96486727222714 56.30500000000001 189.96486727222714 C 55.975104413568005 189.96486727222714 55.66643479264055 189.8021638588064 55.480000000000004 189.53 L 0.13 95.48 C -0.04863279495408171 95.1705989232415 -0.04863279495408185 94.78940107675851 0.12999999999999978 94.48 L 54.87 0.47 C 55.056434792640545 0.19783614119359838 55.36510441356799 0.0351327277728668 55.69499999999999 0.0351327277728668 C 56.024895586431995 0.0351327277728668 56.33356520735945 0.19783614119359844 56.519999999999996 0.47 Z" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+        <span class="text-lg font-bold text-text-primary">Hive Bridge</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden items-center gap-8 lg:flex">
+        <a href="#features" class="text-sm font-medium text-text-secondary transition-colors hover:text-text-primary">Features</a>
+        <a href="#wallets" class="text-sm font-medium text-text-secondary transition-colors hover:text-text-primary">Wallets</a>
+        <a href="#tokens" class="text-sm font-medium text-text-secondary transition-colors hover:text-text-primary">Tokens</a>
+        <a href="#security" class="text-sm font-medium text-text-secondary transition-colors hover:text-text-primary">Security</a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:block">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+        >
+          Launch App
+        </a>
+      </div>
+
+      <!-- Mobile Menu -->
+      <MobileMenu client:load />
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-20 text-center sm:px-8">
+    <!-- Background Glow -->
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+      <div class="h-[40rem] w-[40rem] rounded-full bg-accent/15 blur-[128px] sm:h-[50rem] sm:w-[50rem]"></div>
+    </div>
+    <div class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+      <div class="h-[20rem] w-[20rem] rounded-full bg-accent/10 blur-[80px]"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-4xl">
+      <!-- Badge -->
+      <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-elevated/60 px-4 py-2 text-sm text-text-secondary backdrop-blur-sm">
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-success"></span>
+        Open Source &bull; MIT Licensed
+      </div>
+
+      <!-- Headline -->
+      <h1 class="text-5xl font-extrabold tracking-tight text-text-primary sm:text-7xl lg:text-8xl">
+        Bridge to
+        <span class="bg-gradient-to-r from-accent to-accent-hover bg-clip-text text-transparent">Hive</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-text-secondary sm:text-xl">
+        Manage your Hive wallet with MetaMask, Keychain, or Google Drive. No friction, full control.
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-hover"
+        >
+          Launch App
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a
+          href="https://gitlab.syncad.com/hive/wallet-dapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-bg-elevated/50 px-8 py-3.5 text-base font-semibold text-text-primary transition-colors hover:border-text-tertiary hover:bg-bg-elevated"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"/>
+          </svg>
+          View on GitLab
+        </a>
+      </div>
+
+      <!-- Subtext -->
+      <p class="mt-6 text-sm text-text-tertiary">
+        No account needed for HTM tokens
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== WALLET LOGOS ========== -->
+  <section id="wallets" class="py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8">
+      <h2 class="text-center text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
+        Connect with what you already use
+      </h2>
+
+      <div class="mt-16 flex flex-wrap items-center justify-center gap-8 sm:gap-12 lg:gap-16">
+        <!-- MetaMask -->
+        <div class="group flex flex-col items-center gap-3 transition-transform duration-300 hover:-translate-y-1">
+          <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-border-subtle bg-bg-elevated p-4 transition-all duration-300 group-hover:border-accent/50 group-hover:shadow-[0_0_20px_rgba(227,19,55,0.1)]">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 142 137" class="h-12 w-12">
+              <path fill="#FF5C16" d="m132.24 131.751-30.481-9.076-22.986 13.741-16.038-.007-23-13.734-30.467 9.076L0 100.465l9.268-34.723L0 36.385 9.268 0l47.607 28.443h27.757L132.24 0l9.268 36.385-9.268 29.357 9.268 34.723-9.268 31.286Z"/>
+              <path fill="#FF5C16" d="m9.274 0 47.608 28.463-1.893 19.534L9.274 0Zm30.468 100.478 20.947 15.957-20.947 6.24v-22.197Zm19.273-26.381L54.989 48.01l-25.77 17.74-.014-.007v.013l.08 18.26 10.45-9.918h19.28ZM132.24 0 84.632 28.463l1.887 19.534L132.24 0Zm-30.467 100.478-20.948 15.957 20.948 6.24v-22.197Zm10.529-34.723h.007-.007v-.013l-.006.007-25.77-17.739L82.5 74.097h19.272l10.457 9.917.073-18.259Z"/>
+              <path fill="#E34807" d="m39.735 122.675-30.467 9.076L0 100.478h39.735v22.197ZM59.008 74.09l5.82 37.714-8.066-20.97-27.49-6.82 10.456-9.923h19.28Zm42.764 48.585 30.468 9.076 9.268-31.273h-39.736v22.197ZM82.5 74.09l-5.82 37.714 8.065-20.97 27.491-6.82-10.463-9.923H82.5Z"/>
+              <path fill="#FF8D5D" d="m0 100.465 9.268-34.723h19.93l.073 18.266 27.492 6.82 8.065 20.969-4.146 4.618-20.947-15.957H0v.007Zm141.508 0-9.268-34.723h-19.931l-.073 18.266-27.49 6.82-8.066 20.969 4.145 4.618 20.948-15.957h39.735v.007ZM84.632 28.443H56.875L54.99 47.977l9.839 63.8H76.68l9.845-63.8-1.893-19.534Z"/>
+              <path fill="#661800" d="M9.268 0 0 36.385l9.268 29.357h19.93l25.784-17.745L9.268 0Zm43.98 81.665h-9.029l-4.916 4.819 17.466 4.33-3.521-9.155v.006ZM132.24 0l9.268 36.385-9.268 29.357h-19.931L86.526 47.997 132.24 0ZM88.273 81.665h9.042l4.916 4.825-17.486 4.338 3.528-9.17v.007Zm-9.507 42.305 2.06-7.542-4.146-4.618H64.82l-4.145 4.618 2.059 7.542"/>
+              <path fill="#C0C4CD" d="M78.766 123.969v12.453H62.735v-12.453h16.03Z"/>
+              <path fill="#E7EBF6" d="m39.742 122.662 23.006 13.754v-12.453l-2.06-7.541-20.946 6.24Zm62.031 0-23.007 13.754v-12.453l2.06-7.541 20.947 6.24Z"/>
+            </svg>
+          </div>
+          <span class="text-sm font-medium text-text-secondary">MetaMask</span>
+        </div>
+
+        <!-- Keychain -->
+        <div class="group flex flex-col items-center gap-3 transition-transform duration-300 hover:-translate-y-1">
+          <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-border-subtle bg-bg-elevated p-4 transition-all duration-300 group-hover:border-accent/50 group-hover:shadow-[0_0_20px_rgba(227,19,55,0.1)]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 45 46" fill="none" class="h-12 w-12">
+              <circle cx="22.5" cy="22.6074" r="21.84" fill="#212838" stroke="#E31337" stroke-width="1.32"/>
+              <path d="M34.7448 15.3146C34.5787 15.1675 34.4053 15.0289 34.2252 14.8994C33.6607 14.4867 33.0369 14.162 32.3751 13.9361L32.3529 13.9286C31.0348 13.481 29.6135 13.4342 28.2688 13.7939C26.924 14.1537 25.716 14.904 24.7975 15.9499C23.8789 16.9959 23.2909 18.2906 23.1078 19.6706C22.9247 21.0506 23.1547 22.4539 23.7687 23.7032L23.3619 24.164L17.6787 30.62C17.3456 30.9976 17.1253 31.4613 17.043 31.9581C16.9607 32.4549 17.0196 32.9649 17.2131 33.4298C17.3697 33.8072 17.6111 34.1435 17.9187 34.4126C18.184 34.6458 18.4926 34.8244 18.8269 34.9382C19.1612 35.0521 19.5147 35.099 19.8671 35.0761C20.2196 35.0533 20.5641 34.9613 20.8809 34.8053C21.1978 34.6492 21.4808 34.4323 21.7137 34.1669C21.7272 34.1522 21.7419 34.1369 21.7542 34.1201C22.0772 34.3858 22.4899 34.5175 22.9071 34.4879C23.3243 34.4583 23.7143 34.2697 23.9965 33.961C24.2787 33.6523 24.4317 33.247 24.4239 32.8288C24.416 32.4106 24.248 32.0114 23.9544 31.7135L23.9064 31.6778C23.8929 31.6679 23.8806 31.6568 23.8695 31.6478C23.8584 31.6388 23.8167 31.5974 23.7921 31.5716C23.6098 31.3826 23.5083 31.1299 23.5094 30.8673C23.5104 30.6047 23.6138 30.3528 23.7977 30.1652C23.9815 29.9777 24.2313 29.8692 24.4938 29.8629C24.7564 29.8567 25.011 29.953 25.2036 30.1316L25.2381 30.1634L25.2456 30.1559C25.5726 30.4251 25.9914 30.5566 26.4136 30.5228C26.8358 30.489 27.2283 30.2925 27.5083 29.9747C27.7882 29.6569 27.9338 29.2428 27.9141 28.8197C27.8945 28.3966 27.7112 27.9977 27.4029 27.7073L27.8058 27.2489C29.3475 27.7796 31.0256 27.7587 32.5535 27.1896C34.0814 26.6206 35.3644 25.5387 36.1832 24.1288C37.0021 22.7189 37.3061 21.0684 37.0432 19.4593C36.7804 17.8502 35.9671 16.3822 34.7421 15.3062L34.7448 15.3146ZM33.2103 21.0518C33.0024 21.2907 32.7526 21.4897 32.4732 21.6389C31.8921 21.9515 31.2149 22.0354 30.575 21.8741C29.9351 21.7127 29.3788 21.3178 29.0153 20.7669C28.6519 20.2161 28.5077 19.5492 28.6111 18.8974C28.7146 18.2456 29.0581 17.6562 29.5742 17.2449C30.0903 16.8336 30.7416 16.6303 31.4 16.6749C32.0584 16.7196 32.6763 17.009 33.1322 17.4862C33.588 17.9634 33.8488 18.5939 33.8633 19.2537C33.8777 19.9134 33.6448 20.5548 33.2103 21.0515V21.0518Z" fill="white"/>
+              <path d="M18.4557 24.1578C18.859 24.0246 19.1944 23.7392 19.3905 23.3625C19.5866 22.9857 19.6279 22.5473 19.5057 22.1406L20.0832 21.9477C20.8595 22.8446 21.8496 23.5313 22.9617 23.9442C21.8795 22.7852 21.2203 21.2949 21.0907 19.7146C20.9611 18.1343 21.3687 16.5565 22.2476 15.2367C23.1264 13.9169 24.4251 12.9325 25.9331 12.4427C27.4412 11.953 29.0705 11.9866 30.5571 12.5382C29.6217 11.5388 28.4154 10.8338 27.0856 10.5093C25.7558 10.1848 24.3603 10.255 23.0698 10.7112C21.7793 11.1675 20.6497 11.99 19.8194 13.0781C18.989 14.1663 18.4938 15.4729 18.3945 16.8381L17.811 17.031L9.64076 19.7451C9.30567 19.8562 8.99576 20.0323 8.72872 20.2632C8.46168 20.4942 8.24274 20.7754 8.08439 21.091C7.76461 21.7282 7.71107 22.4664 7.93556 23.1432C8.16005 23.8199 8.64419 24.3798 9.28145 24.6995C9.91872 25.0193 10.6569 25.0729 11.3337 24.8484L11.3937 24.8286C11.5405 25.2184 11.8307 25.5373 12.205 25.7201C12.5793 25.9029 13.0093 25.9357 13.4069 25.8118C13.8046 25.688 14.1399 25.4168 14.3442 25.0538C14.5485 24.6908 14.6063 24.2635 14.5059 23.8593C14.4972 23.8422 14.49 23.8224 14.4825 23.8041C14.4758 23.7899 14.4704 23.7751 14.4666 23.76C14.4543 23.7243 14.4456 23.6886 14.4366 23.6544C14.3837 23.4025 14.4291 23.1399 14.5634 22.9203C14.6977 22.7007 14.9107 22.5407 15.159 22.4729C15.4074 22.4052 15.6722 22.4348 15.8994 22.5557C16.1266 22.6767 16.299 22.8798 16.3815 23.1237C16.3842 23.1393 16.3888 23.1546 16.395 23.1693H16.4049C16.5504 23.5688 16.8461 23.8958 17.229 24.0807C17.612 24.2656 18.052 24.2938 18.4554 24.1593L18.4557 24.1578Z" fill="#E31337"/>
+            </svg>
+          </div>
+          <span class="text-sm font-medium text-text-secondary">Keychain</span>
+        </div>
+
+        <!-- PeakVault -->
+        <div class="group flex flex-col items-center gap-3 transition-transform duration-300 hover:-translate-y-1">
+          <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-border-subtle bg-bg-elevated p-4 transition-all duration-300 group-hover:border-accent/50 group-hover:shadow-[0_0_20px_rgba(227,19,55,0.1)]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="h-12 w-12">
+              <defs>
+                <linearGradient id="pvGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#3730a3;stop-opacity:1"/>
+                  <stop offset="100%" style="stop-color:#e11d48;stop-opacity:1"/>
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="92" height="92" rx="14" fill="none" stroke="url(#pvGrad)" stroke-width="6" opacity="0.97"/>
+              <g fill="url(#pvGrad)" opacity="0.97">
+                <circle cx="50" cy="50" r="3" fill="url(#pvGrad)"/>
+                <line x1="50" y1="20" x2="50" y2="38" stroke="url(#pvGrad)" stroke-width="5" stroke-linecap="round"/>
+                <line x1="50" y1="62" x2="50" y2="80" stroke="url(#pvGrad)" stroke-width="5" stroke-linecap="round"/>
+                <line x1="20" y1="50" x2="38" y2="50" stroke="url(#pvGrad)" stroke-width="5" stroke-linecap="round"/>
+                <line x1="62" y1="50" x2="80" y2="50" stroke="url(#pvGrad)" stroke-width="5" stroke-linecap="round"/>
+                <line x1="28.8" y1="28.8" x2="40.7" y2="40.7" stroke="url(#pvGrad)" stroke-width="5" stroke-linecap="round"/>
+                <line x1="59.3" y1="59.3" x2="71.2" y2="71.2" stroke="url(#pvGrad)" stroke-width="5" stroke-linecap="round"/>
+                <line x1="28.8" y1="71.2" x2="40.7" y2="59.3" stroke="url(#pvGrad)" stroke-width="5" stroke-linecap="round"/>
+                <line x1="59.3" y1="40.7" x2="71.2" y2="28.8" stroke="url(#pvGrad)" stroke-width="5" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <span class="text-sm font-medium text-text-secondary">PeakVault</span>
+        </div>
+
+        <!-- Google Drive -->
+        <div class="group flex flex-col items-center gap-3 transition-transform duration-300 hover:-translate-y-1">
+          <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-border-subtle bg-bg-elevated p-4 transition-all duration-300 group-hover:border-accent/50 group-hover:shadow-[0_0_20px_rgba(227,19,55,0.1)]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 87.3 78" class="h-12 w-12">
+              <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+              <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#00ac47"/>
+              <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+              <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+              <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+              <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+            </svg>
+          </div>
+          <span class="text-sm font-medium text-text-secondary">Google Drive</span>
+        </div>
+
+        <!-- HTM Connect -->
+        <div class="group flex flex-col items-center gap-3 transition-transform duration-300 hover:-translate-y-1">
+          <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-border-subtle bg-bg-elevated p-4 transition-all duration-300 group-hover:border-accent/50 group-hover:shadow-[0_0_20px_rgba(227,19,55,0.1)]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" class="h-12 w-12">
+              <g transform="matrix(0.22 0 0 0.22 25 25)">
+                <g transform="matrix(1 0 0 1 9.98 0)">
+                  <path fill="#FBA510" transform="translate(-120, -95)" d="M 157.27 107.26 C 157.59550718851202 107.28803453556017 157.8867940105528 107.47331027241086 158.05017441300336 107.75623731080088 C 158.21355481545393 108.0391643491909 158.22842414272077 108.38406145626317 158.09 108.68 L 111.34 189.53 C 111.16262187747556 189.81410152059811 110.85479421739262 189.9905393257676 110.52000000000001 190 L 81.94 190 C 81.60177905846827 190.00064518341455 81.2892867422873 189.8195387262217 81.1217047125343 189.52575294566708 C 80.95412268278129 189.23196716511242 80.95729050451172 188.87080105178703 81.13 188.58 L 127.88 107.73000000000002 C 128.04718686772347 107.44041661601455 128.35562313181325 107.26144742574024 128.69 107.26000000000002 Z M 129.48 84.09 C 129.14520578260738 84.08053932576762 128.83737812252446 83.90410152059812 128.66 83.62 L 81.13 1.42 C 80.9572905045117 1.129198948212992 80.95412268278127 0.7680328348875951 81.12170471253428 0.4742470543329369 C 81.28928674228729 0.1804612737782787 81.60177905846827 -0.0006451834145517754 81.94 0 L 110.52 0 C 110.85479421739261 0.009460674232391096 111.16262187747554 0.1858984794018836 111.33999999999999 0.46999999999999975 L 158.87 82.67 C 159.04270949548828 82.96080105178702 159.04587731721873 83.32196716511241 158.87829528746573 83.61575294566707 C 158.7107132577127 83.90953872622173 158.39822094153175 84.09064518341455 158.06 84.09 Z" stroke-linecap="round"/>
+                </g>
+                <g>
+                  <path fill="#FBA510" transform="translate(-110, -95)" d="M 135.13 1.42 C 134.95066767946898 1.1198413280657535 134.95275574583977 0.7449493368468116 135.1354204725965 0.4468069092668695 C 135.31808519935322 0.14866448168692736 135.65113723566728 -0.023453809637205003 136 0 L 164.62 0 C 164.95493536363585 -0.0006228108660463062 165.26433333858506 0.17890440916621442 165.43 0.4700000000000004 L 219.92000000000002 94.53 C 220.0900051921206 94.82027341417273 220.0900051921206 95.17972658582727 219.92000000000002 95.47 L 165.43 189.53 C 165.26433333858506 189.82109559083378 164.95493536363585 190.00062281086605 164.62 190 L 136 190 C 135.6599937714216 190.00428165843292 135.3441820026906 189.82460721332617 135.17414011865083 189.53014443852558 C 135.00409823461106 189.23568166372502 135.00633907417142 188.87234303636552 135.18 188.58 L 189.34 95 Z M 111.86999999999999 94.52 C 112.04863279495407 94.8294010767585 112.04863279495407 95.21059892324149 111.86999999999999 95.52 L 57.13 189.53 C 56.943565207359455 189.8021638588064 56.63489558643201 189.96486727222714 56.30500000000001 189.96486727222714 C 55.975104413568005 189.96486727222714 55.66643479264055 189.8021638588064 55.480000000000004 189.53 L 0.13 95.48 C -0.04863279495408171 95.1705989232415 -0.04863279495408185 94.78940107675851 0.12999999999999978 94.48 L 54.87 0.47 C 55.056434792640545 0.19783614119359838 55.36510441356799 0.0351327277728668 55.69499999999999 0.0351327277728668 C 56.024895586431995 0.0351327277728668 56.33356520735945 0.19783614119359844 56.519999999999996 0.47 Z" stroke-linecap="round"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <span class="text-sm font-medium text-text-secondary">HTM Connect</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES GRID ========== -->
+  <section id="features" class="bg-bg-subtle py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
+          Everything you need
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">
+          A complete toolkit for managing your Hive assets.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:gap-8">
+        <!-- Card 1: Portfolio Dashboard -->
+        <div class="group rounded-2xl border border-border-subtle bg-bg-elevated p-8 transition-all duration-300 hover:border-accent/50">
+          <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-muted">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"/>
+              <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-primary">Portfolio Dashboard</h3>
+          <p class="mt-3 text-text-secondary leading-relaxed">
+            Real-time view of HIVE, HBD, and Hive Power balances. Track your portfolio value in USD.
+          </p>
+        </div>
+
+        <!-- Card 2: Transaction Signing -->
+        <div class="group rounded-2xl border border-border-subtle bg-bg-elevated p-8 transition-all duration-300 hover:border-accent/50">
+          <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-muted">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+              <path d="m15 5 4 4"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-primary">Transaction Signing</h3>
+          <p class="mt-3 text-text-secondary leading-relaxed">
+            Sign transactions and messages securely. End-to-end encrypted memo support.
+          </p>
+        </div>
+
+        <!-- Card 3: Token Machine -->
+        <div class="group rounded-2xl border border-border-subtle bg-bg-elevated p-8 transition-all duration-300 hover:border-accent/50">
+          <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-muted">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="6"/>
+              <path d="M18.09 10.37A6 6 0 1 1 10.34 18"/>
+              <path d="M7 6h1v4"/>
+              <path d="m16.71 13.88.7.71-2.82 2.82"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-primary">Token Machine</h3>
+          <p class="mt-3 text-text-secondary leading-relaxed">
+            Create, manage, and trade custom Layer 2 tokens. Full HTM platform built in.
+          </p>
+        </div>
+
+        <!-- Card 4: POS Terminal -->
+        <div class="group rounded-2xl border border-border-subtle bg-bg-elevated p-8 transition-all duration-300 hover:border-accent/50">
+          <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-muted">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-primary">POS Terminal</h3>
+          <p class="mt-3 text-text-secondary leading-relaxed">
+            Accept payments via QR codes. Generate invoices and scan to pay &mdash; ready for commerce.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
+          Three steps to start
+        </h2>
+      </div>
+
+      <div class="relative mt-16 grid gap-8 lg:grid-cols-3 lg:gap-12">
+        <!-- Dashed connecting line (desktop) -->
+        <div class="pointer-events-none absolute top-16 right-[16.67%] left-[16.67%] hidden h-px border-t-2 border-dashed border-border-subtle lg:block" aria-hidden="true"></div>
+
+        <!-- Step 1 -->
+        <div class="relative flex flex-col items-center text-center">
+          <div class="relative z-10 mb-6 flex h-16 w-16 items-center justify-center rounded-full border-2 border-accent bg-bg-primary text-2xl font-bold text-accent">
+            1
+          </div>
+          <div class="rounded-2xl border border-border-subtle bg-bg-elevated p-8">
+            <h3 class="text-xl font-bold text-text-primary">Connect</h3>
+            <p class="mt-3 text-text-secondary leading-relaxed">
+              Choose your wallet: MetaMask, Keychain, PeakVault, or Google Drive.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative flex flex-col items-center text-center">
+          <div class="relative z-10 mb-6 flex h-16 w-16 items-center justify-center rounded-full border-2 border-accent bg-bg-primary text-2xl font-bold text-accent">
+            2
+          </div>
+          <div class="rounded-2xl border border-border-subtle bg-bg-elevated p-8">
+            <h3 class="text-xl font-bold text-text-primary">Manage</h3>
+            <p class="mt-3 text-text-secondary leading-relaxed">
+              View balances, delegate Hive Power, claim rewards, update your account.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative flex flex-col items-center text-center">
+          <div class="relative z-10 mb-6 flex h-16 w-16 items-center justify-center rounded-full border-2 border-accent bg-bg-primary text-2xl font-bold text-accent">
+            3
+          </div>
+          <div class="rounded-2xl border border-border-subtle bg-bg-elevated p-8">
+            <h3 class="text-xl font-bold text-text-primary">Transact</h3>
+            <p class="mt-3 text-text-secondary leading-relaxed">
+              Sign operations, transfer tokens, create custom assets on Layer 2.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HTM DEEP-DIVE ========== -->
+  <section id="tokens" class="relative overflow-hidden bg-bg-subtle py-24 sm:py-32">
+    <!-- Subtle background gradient -->
+    <div class="pointer-events-none absolute top-0 right-0 h-full w-1/2 bg-gradient-to-l from-accent/5 to-transparent" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 sm:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <!-- Left: Content -->
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
+            Hive Token Machine
+          </h2>
+          <p class="mt-2 text-lg font-medium text-text-secondary">
+            Your own Layer 2 token economy
+          </p>
+          <p class="mt-6 text-text-secondary leading-relaxed">
+            HTM lets anyone create, distribute, and trade custom tokens on the Hive blockchain. No smart contract expertise needed. Built-in staking, transfers, and a merchant POS system make it a complete tokenization platform.
+          </p>
+
+          <ul class="mt-8 space-y-4">
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-success" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-text-secondary">Create custom tokens with metadata</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-success" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-text-secondary">Built-in staking mechanism</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-success" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-text-secondary">Transfer and trade between users</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-success" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-text-secondary">Google Wallet card integration</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-success" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-text-secondary">No Hive account required</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-success" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-text-secondary">POS terminal for merchants</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Decorative Token Card -->
+        <div class="flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm">
+            <!-- Glow behind card -->
+            <div class="absolute -inset-4 rounded-3xl bg-accent/10 blur-2xl" aria-hidden="true"></div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-elevated">
+              <!-- Card header -->
+              <div class="border-b border-border-subtle bg-gradient-to-r from-accent/10 to-transparent px-6 py-4">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="h-2 w-2 rounded-full bg-accent"></div>
+                    <span class="text-xs font-medium tracking-wider text-text-tertiary uppercase">Layer 2 Token</span>
+                  </div>
+                  <span class="text-xs text-text-tertiary">Hive Bridge</span>
+                </div>
+              </div>
+
+              <!-- Card body -->
+              <div class="px-6 py-8">
+                <div class="text-center">
+                  <div class="mb-1 text-sm font-medium text-text-tertiary uppercase tracking-wider">Token Name</div>
+                  <div class="text-3xl font-bold text-text-primary font-mono">MYTOKEN</div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-2 gap-4">
+                  <div class="rounded-xl bg-bg-primary/60 p-4 text-center">
+                    <div class="text-xs font-medium text-text-tertiary uppercase tracking-wider">Supply</div>
+                    <div class="mt-1 text-lg font-bold text-text-primary font-mono">1,000,000</div>
+                  </div>
+                  <div class="rounded-xl bg-bg-primary/60 p-4 text-center">
+                    <div class="text-xs font-medium text-text-tertiary uppercase tracking-wider">Staked</div>
+                    <div class="mt-1 text-lg font-bold text-success font-mono">42.5%</div>
+                  </div>
+                </div>
+
+                <div class="mt-6 rounded-xl bg-bg-primary/60 p-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-medium text-text-tertiary uppercase tracking-wider">Creator</span>
+                    <span class="text-sm font-mono text-text-secondary">@username</span>
+                  </div>
+                  <div class="mt-2 flex items-center justify-between">
+                    <span class="text-xs font-medium text-text-tertiary uppercase tracking-wider">Precision</span>
+                    <span class="text-sm font-mono text-text-secondary">8</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card footer -->
+              <div class="border-t border-border-subtle px-6 py-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-text-tertiary">Powered by HTM</span>
+                  <div class="flex gap-1">
+                    <div class="h-1.5 w-1.5 rounded-full bg-success"></div>
+                    <div class="h-1.5 w-1.5 rounded-full bg-accent/40"></div>
+                    <div class="h-1.5 w-1.5 rounded-full bg-border-subtle"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECURITY SECTION ========== -->
+  <section id="security" class="bg-bg-primary py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
+          Security first
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">
+          Your keys, your crypto. We never compromise on safety.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:gap-8">
+        <!-- Security 1: WebAssembly Vault -->
+        <div class="rounded-2xl border border-border-subtle bg-bg-elevated p-8 transition-all duration-300 hover:border-success/30">
+          <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-success/10">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-primary">WebAssembly Vault</h3>
+          <p class="mt-3 text-text-secondary leading-relaxed">
+            Cryptographic keys never leave the secure Beekeeper WASM container.
+          </p>
+        </div>
+
+        <!-- Security 2: Zero Server Storage -->
+        <div class="rounded-2xl border border-border-subtle bg-bg-elevated p-8 transition-all duration-300 hover:border-success/30">
+          <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-success/10">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-primary">Zero Server Storage</h3>
+          <p class="mt-3 text-text-secondary leading-relaxed">
+            Your keys stay on your device or encrypted on your Google Drive.
+          </p>
+        </div>
+
+        <!-- Security 3: E2E Encryption -->
+        <div class="rounded-2xl border border-border-subtle bg-bg-elevated p-8 transition-all duration-300 hover:border-success/30">
+          <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-success/10">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-primary">E2E Encryption</h3>
+          <p class="mt-3 text-text-secondary leading-relaxed">
+            Memo encryption with Hive memo keys &mdash; only you and the recipient can read.
+          </p>
+        </div>
+
+        <!-- Security 4: Open Source -->
+        <div class="rounded-2xl border border-border-subtle bg-bg-elevated p-8 transition-all duration-300 hover:border-success/30">
+          <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-success/10">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-primary">Open Source</h3>
+          <p class="mt-3 text-text-secondary leading-relaxed">
+            Fully auditable MIT-licensed code on GitLab. Trust through transparency.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FINAL CTA ========== -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <!-- Background glow -->
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+      <div class="h-[30rem] w-[40rem] rounded-full bg-accent/20 blur-[120px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-3xl px-6 text-center sm:px-8">
+      <h2 class="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
+        Ready to bridge to Hive?
+      </h2>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-text-secondary">
+        Start managing your Hive assets in seconds. No downloads, no extensions required.
+      </p>
+      <div class="mt-10">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-accent px-10 py-4 text-lg font-semibold text-white transition-colors hover:bg-accent-hover"
+        >
+          Launch App
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="border-t border-border-subtle py-12">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8">
+      <div class="flex flex-col items-center gap-8 sm:flex-row sm:justify-between">
+        <!-- Logo + tagline -->
+        <div class="flex items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 50 50" aria-hidden="true">
+            <g transform="matrix(0.22 0 0 0.22 25 25)">
+              <g transform="matrix(1 0 0 1 9.98 0)">
+                <path fill="#E31337" transform="translate(-120, -95)" d="M 157.27 107.26 C 157.596 107.288 157.887 107.473 158.05 107.756 C 158.214 108.039 158.228 108.384 158.09 108.68 L 111.34 189.53 C 111.163 189.814 110.855 189.991 110.52 190 L 81.94 190 C 81.602 190.001 81.289 189.82 81.122 189.526 C 80.954 189.232 80.957 188.871 81.13 188.58 L 127.88 107.73 C 128.047 107.44 128.356 107.261 128.69 107.26 Z M 129.48 84.09 C 129.145 84.081 128.837 83.904 128.66 83.62 L 81.13 1.42 C 80.957 1.129 80.954 0.768 81.122 0.474 C 81.289 0.18 81.602 -0.001 81.94 0 L 110.52 0 C 110.855 0.009 111.163 0.186 111.34 0.47 L 158.87 82.67 C 159.043 82.961 159.046 83.322 158.878 83.616 C 158.711 83.91 158.398 84.091 158.06 84.09 Z" stroke-linecap="round"/>
+              </g>
+              <g>
+                <path fill="#E31337" transform="translate(-110, -95)" d="M 135.13 1.42 C 134.951 1.12 134.953 0.745 135.135 0.447 C 135.318 0.149 135.651 -0.023 136 0 L 164.62 0 C 164.955 -0.001 165.264 0.179 165.43 0.47 L 219.92 94.53 C 220.09 94.82 220.09 95.18 219.92 95.47 L 165.43 189.53 C 165.264 189.821 164.955 190.001 164.62 190 L 136 190 C 135.66 190.004 135.344 189.825 135.174 189.53 C 135.004 189.236 135.006 188.872 135.18 188.58 L 189.34 95 Z M 111.87 94.52 C 112.049 94.829 112.049 95.211 111.87 95.52 L 57.13 189.53 C 56.944 189.802 56.635 189.965 56.305 189.965 C 55.975 189.965 55.666 189.802 55.48 189.53 L 0.13 95.48 C -0.049 95.171 -0.049 94.789 0.13 94.48 L 54.87 0.47 C 55.056 0.198 55.365 0.035 55.695 0.035 C 56.025 0.035 56.334 0.198 56.52 0.47 Z" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+          <span class="text-sm text-text-secondary">Built for the Hive ecosystem</span>
+        </div>
+
+        <!-- Links -->
+        <nav class="flex items-center gap-6" aria-label="Footer navigation">
+          <a
+            href="https://gitlab.syncad.com/hive/wallet-dapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-text-tertiary transition-colors hover:text-text-primary"
+          >
+            GitLab
+          </a>
+          <a
+            href="https://hive.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-text-tertiary transition-colors hover:text-text-primary"
+          >
+            Hive.io
+          </a>
+          <span class="rounded-md border border-border-subtle bg-bg-elevated px-2.5 py-1 text-xs text-text-tertiary">
+            MIT License
+          </span>
+        </nav>
+      </div>
+
+      <!-- Bottom copyright -->
+      <div class="mt-8 text-center text-xs text-text-tertiary">
+        &copy; 2026 Hive Bridge
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<script>
+  // Navbar glassmorphism on scroll
+  const navbar = document.getElementById("navbar");
+  if (navbar) {
+    const onScroll = () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add(
+          "bg-bg-primary/80",
+          "backdrop-blur-xl",
+          "border-border-subtle"
+        );
+      } else {
+        navbar.classList.remove(
+          "bg-bg-primary/80",
+          "backdrop-blur-xl",
+          "border-border-subtle"
+        );
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+</script>

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/jetbrains-mono/400.css";
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@theme {
+  --color-bg-primary: #0A0A0D;
+  --color-bg-elevated: #131318;
+  --color-bg-subtle: #1A1A21;
+  --color-border-subtle: #252530;
+  --color-text-primary: #E8E8EC;
+  --color-text-secondary: #8B8B96;
+  --color-text-tertiary: #5A5A66;
+  --color-accent: #E31337;
+  --color-accent-hover: #FF2244;
+  --color-accent-muted: #3D0510;
+  --color-success: #34D399;
+  --color-error: #F87171;
+  --color-code-bg: #0D0D10;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
